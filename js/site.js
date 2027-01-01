@@ -120,10 +120,7 @@ export function mountSite() {
     ...[S.guide, S.faq, ...S.policies, ...channel, { label: S.mail, href: mail.href }].map((item) => pageLink(item))
   );
   footIn.append(help, make('p', '', S.disclaimer), footLinks, make('p', 'rights', S.rights));
-  // 맨 아래 그림과 같은 장면의 영상(창의 빛과 풀만 움직인다). 그림은 CSS 바탕으로 그대로 깔려 있다.
-  const footVideo = make('video', 'motion');
-  footVideo.dataset.src = `assets/home/far.mp4?v=${S.motionVersion}`;
-  foot.append(footVideo, footIn);
+  foot.append(footIn);
 
   // 지금 보고 있는 화면의 메뉴에 표시한다
   const here = location.pathname.split('/').pop().replace(/\.html$/, '');

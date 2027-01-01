@@ -3,7 +3,9 @@
 「밤의 작은 상담소」 대문(`index.html`의 `#home-view`)에 들어가는 그림은 모두 **하나의 세계**의 그림이다.
 그림을 다시 만들 때는 이 문서의 「세계」를 그대로 지킨다. 방 안의 그림(방, 두 의자, 탁자 위)은 함께 바꾼다. 한 장만 바꾸면 다시 서로 달라 보인다.
 
-## 지금 쓰는 그림
+> 2027년 1월 1일부터 대문과 나눈 화면, 맨 아래 정보는 사진풍 그림을 쓴다(이 문서 아래쪽의 「대문의 사진」). 아래 표의 그린 그림과 영상은 지금 화면에서 쓰지 않고, 홍보 그림과 링크 미리보기 그림의 바탕으로 남겨 두었다. 표의 「쓰이는 곳」은 옮기기 전의 기록이다.
+
+## 그린 그림 (옮기기 전)
 
 | 파일 (`assets/home/`) | 쓰이는 곳 | 비율 | 어두운 쪽 |
 | --- | --- | --- | --- |
@@ -228,6 +230,38 @@
 - 찻잔과 김은 넣지 않는다(탁자 위 물건은 세 가지뿐, 연기 없음).
 - 봉투(`P9`)는 사용자가 쓰기로 해 「세계」에 더했다. 종(`P10`)은 아직 이 세계에 없는 물건이다. 쓰기로 하면 「세계」에 더하고 나서 넣는다.
 - 손님 자리(`W2`, `T2`)는 문이 방 안쪽으로 열려 있어 방 그림과 어긋난다. 쓰지 않는다.
+
+## 대문의 사진 (2027년 1월 1일)
+
+대문의 그림은 그린 그림이 아니라 사진풍 그림이다. 주제는 「잠들지 못하는 밤」이고, 위의 「세계」 규칙(문 하나, 방 하나, 그린 화풍)은 대문에는 적용하지 않는다. 사람은 넣지 않는다.
+
+**만든 방법.** Claude가 사용자의 크롬에 로그인된 어도비 Firefly(firefly.adobe.com의 「텍스트를 이미지로」)에서 만들었다. 모델은 Firefly Image 3, 콘텐츠 유형은 사진, 패스트 모드는 끈다(켜면 672×384의 작은 미리보기만 나온다). 가로는 와이드스크린(16:9, 2688×1536), 세로는 세로(3:4, 1792×2304)다. 한 번 생성하면 네 장이 나오고 생성 크레딧이 1 든다. 만든 그림은 어도비 연결 도구로 계정에서 찾아(Firefly 생성물 검색) 원본 크기로 받았다.
+
+**공통 꼬리말.** 주문 글 끝에 다음을 붙였다: `deep navy tones, minimalist fine art photography, medium format, subtle film grain, quiet, no people, no text`.
+
+| 파일 | 쓰는 곳 | 주문 글의 알맹이 |
+| --- | --- | --- |
+| `p-sea-on`, `p-sea-off` (2400×1371), `p-sea-tall-on`, `p-sea-tall-off` (1000×1333) | 첫 화면 | Dark open sea at night seen from the shore, long exposure with soft silky waves, heavy layered clouds, one tiny warm light of a distant house on the far shoreline |
+| `p-candle` (900×1200) | 상담 안내 1 | Single candle flame in darkness, extreme close-up, deep navy black background with very soft bokeh |
+| `p-cards` | 상담 안내 2 | A neat stack of cards lying face down on dark charcoal linen cloth, plain deep indigo card backs with a thin gold border, no symbols, no faces |
+| `p-hourglass` | 상담 안내 3 | Sand falling through the narrow neck of a glass hourglass, extreme close-up, backlit by a soft warm light |
+| `p-lake` | 상담 안내 4 | Thick fog drifting over a still lake at night, a faint soft glow deep in the mist, dark silhouettes of a few reeds |
+| `p-wave` | 상담 안내 5 | A thin wave of sea foam gliding over smooth dark wet sand at blue hour, seen from directly above |
+| `p-road` (2200×1157) | 이용 순서의 바탕 | Empty coastal road at night in thick fog, a single streetlamp casting a soft pale glow, wet asphalt |
+| `p-city` (2200×1131) | 듣는 사람의 바탕 | Distant city lights seen from a dark hillside at night through soft haze, enormous dark navy sky above |
+| `p-window` (900×1125) | 듣는 사람 칸 | A single warmly lit window in a dark apartment building at night, every other window dark |
+| `p-curtain` (900×1125) | 약속 칸 | A sheer curtain moving gently in front of a window at the first light of dawn |
+| `p-phone` (900×1200) | 운영 안내 | A smartphone lying on rumpled dark linen bedsheets at night, a soft pale glow, dark bedroom |
+| `p-rain` (1400×1000) | 예약 문의 칸 | Raindrops on a window pane at night, close-up, soft out-of-focus city lights beyond the glass |
+| `p-dawn` (1600×914) | 문의 칸 | Calm sea at first light of dawn, perfectly still water, the horizon glowing pale peach |
+| `p-sea2` (2200×1207) | 소개 화면의 맨 위 | 파도 치는 밤바다, 왼쪽 곶 위의 작은 집과 수평선의 빛(주문 글은 Firefly 생성 내역에 있다) |
+| `p-ink` (1000×880) | 소개 화면의 글 옆 | 검은 물에 퍼지는 남색 먹물과 금빛(주문 글은 Firefly 생성 내역에 있다) |
+| `p-wave-wide` (2000×1080) | 약속 화면의 맨 위 | `p-wave`와 같은 사진을 가로로 자른 것 |
+| `p-window-wide` (2200×1257) | 듣는 사람 화면의 맨 위 | `p-window`와 같은 사진의 넓은 판 |
+
+**손본 것.** 첫 화면의 바다 사진은 오른쪽 끝의 작은 불빛(사람처럼 보이던 점)을 지웠다. 불 꺼진 판(`-off`)은 같은 사진에서 집의 창 불빛만 지운 것이다. 두 장은 같은 자리·같은 크기라 겹쳐 바뀌어도 어긋나지 않는다. 다시 만들면 두 장을 함께 만들어야 한다. 나머지는 자르고 줄이기만 했다.
+
+**나눈 화면의 맨 위 사진.** 이용 안내는 `p-road`, 예약은 `p-rain`을 대문과 함께 쓴다. 듣는 사람 화면의 글 옆에는 `p-curtain`을 쓴다. 같은 날 만든 그림은 이제 모두 쓰고 있다.
 
 ## 넣을 때
 
