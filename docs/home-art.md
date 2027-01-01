@@ -229,21 +229,33 @@
 - 봉투(`P9`)는 사용자가 쓰기로 해 「세계」에 더했다. 종(`P10`)은 아직 이 세계에 없는 물건이다. 쓰기로 하면 「세계」에 더하고 나서 넣는다.
 - 손님 자리(`W2`, `T2`)는 문이 방 안쪽으로 열려 있어 방 그림과 어긋난다. 쓰지 않는다.
 
-## 대문의 잘라 쓴 그림 (2027년 1월 1일)
+## 대문의 사진 (2027년 1월 1일)
 
-대문은 그림을 각진 틀에 꽉 차게 넣는다. 원본은 둘레가 검게 비어 있어서 틀에 넣으면 그림이 작아 보인다. 그래서 불빛이 닿는 부분만 잘라 따로 둔다(`assets/home/cut-이름.webp`). 원본을 바꾸면 같은 자리를 다시 잘라야 한다.
+대문의 그림은 그린 그림이 아니라 사진풍 그림이다. 주제는 「잠들지 못하는 밤」이고, 위의 「세계」 규칙(문 하나, 방 하나, 그린 화풍)은 대문에는 적용하지 않는다. 사람은 넣지 않는다.
 
-| 파일 | 원본 | 자른 자리(왼쪽, 위, 오른쪽, 아래. 원본 크기에 대한 비율) | 쓰는 곳 |
-| --- | --- | --- | --- |
-| `cut-window-tall` | `window` | 0.585, 0, 0.985, 1 | 듣는 사람의 세로 그림 |
-| `cut-candle` | `candle` | 0.14, 0.28, 0.9, 0.9 | 듣는 사람의 작은 그림 |
-| `cut-table` | `promise` | 0.36, 0.2, 1, 1 | 이런 곳입니다의 큰 그림 |
-| `cut-room` | `chairs` | 0.02, 0, 0.55, 1 | 이런 곳입니다의 옆 그림 |
-| `cut-ajar` | `ajar` | 0.5, 0, 0.95, 1 | 이용 순서의 문 그림 |
-| `cut-window` | `window` | 0.42, 0, 1, 1 | 끝나면 지워집니다의 휴대폰 그림 |
-| `cut-envelope` | `envelope` | 0.03, 0.13, 0.97, 0.9 | 예약의 편지 그림 |
+**만든 방법.** Claude가 사용자의 크롬에 로그인된 어도비 Firefly(firefly.adobe.com의 「텍스트를 이미지로」)에서 만들었다. 모델은 Firefly Image 3, 콘텐츠 유형은 사진, 패스트 모드는 끈다(켜면 672×384의 작은 미리보기만 나온다). 가로는 와이드스크린(16:9, 2688×1536), 세로는 세로(3:4, 1792×2304)다. 한 번 생성하면 네 장이 나오고 생성 크레딧이 1 든다. 만든 그림은 어도비 연결 도구로 계정에서 찾아(Firefly 생성물 검색) 원본 크기로 받았다.
 
-영상도 같은 자리를 잘라 둔다: `cut-candle.mp4`(`candle.mp4`에서), `cut-table.mp4`(`promise.mp4`에서), `cut-ajar.mp4`(`ajar.mp4`에서). 그림과 영상의 자른 자리가 다르면 겹쳤을 때 어긋난다.
+**공통 꼬리말.** 주문 글 끝에 다음을 붙였다: `deep navy tones, minimalist fine art photography, medium format, subtle film grain, quiet, no people, no text`.
+
+| 파일 | 쓰는 곳 | 주문 글의 알맹이 |
+| --- | --- | --- |
+| `p-sea-on`, `p-sea-off` (2400×1371), `p-sea-tall-on`, `p-sea-tall-off` (1000×1333) | 첫 화면 | Dark open sea at night seen from the shore, long exposure with soft silky waves, heavy layered clouds, one tiny warm light of a distant house on the far shoreline |
+| `p-candle` (900×1200) | 상담 안내 1 | Single candle flame in darkness, extreme close-up, deep navy black background with very soft bokeh |
+| `p-cards` | 상담 안내 2 | A neat stack of cards lying face down on dark charcoal linen cloth, plain deep indigo card backs with a thin gold border, no symbols, no faces |
+| `p-hourglass` | 상담 안내 3 | Sand falling through the narrow neck of a glass hourglass, extreme close-up, backlit by a soft warm light |
+| `p-lake` | 상담 안내 4 | Thick fog drifting over a still lake at night, a faint soft glow deep in the mist, dark silhouettes of a few reeds |
+| `p-wave` | 상담 안내 5 | A thin wave of sea foam gliding over smooth dark wet sand at blue hour, seen from directly above |
+| `p-road` (2200×1157) | 이용 순서의 바탕 | Empty coastal road at night in thick fog, a single streetlamp casting a soft pale glow, wet asphalt |
+| `p-city` (2200×1131) | 듣는 사람의 바탕 | Distant city lights seen from a dark hillside at night through soft haze, enormous dark navy sky above |
+| `p-window` (900×1125) | 듣는 사람 칸 | A single warmly lit window in a dark apartment building at night, every other window dark |
+| `p-curtain` (900×1125) | 약속 칸 | A sheer curtain moving gently in front of a window at the first light of dawn |
+| `p-phone` (900×1200) | 운영 안내 | A smartphone lying on rumpled dark linen bedsheets at night, a soft pale glow, dark bedroom |
+| `p-rain` (1400×1000) | 예약 문의 칸 | Raindrops on a window pane at night, close-up, soft out-of-focus city lights beyond the glass |
+| `p-dawn` (1600×914) | 문의 칸 | Calm sea at first light of dawn, perfectly still water, the horizon glowing pale peach |
+
+**손본 것.** 첫 화면의 바다 사진은 오른쪽 끝의 작은 불빛(사람처럼 보이던 점)을 지웠다. 불 꺼진 판(`-off`)은 같은 사진에서 집의 창 불빛만 지운 것이다. 두 장은 같은 자리·같은 크기라 겹쳐 바뀌어도 어긋나지 않는다. 다시 만들면 두 장을 함께 만들어야 한다. 나머지는 자르고 줄이기만 했다.
+
+**아직 쓰지 않은 그림.** 같은 날 만든 것 가운데 먹물이 물에 퍼지는 그림과 파도 치는 밤바다 한 장은 쓰지 않았다. 나눈 화면을 옮길 때 쓸 수 있다(Firefly 계정의 생성 내역에 남아 있다).
 
 ## 넣을 때
 
