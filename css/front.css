@@ -1,0 +1,906 @@
+/* 대문(랜딩페이지)의 구역과 그림 틀.
+   규칙은 docs/guidelines.md의 「화면과 디자인 원칙」에 있다.
+   - 바탕은 밤, 나무, 편지지 세 가지 면을 번갈아 쓴다.
+   - 그림은 각진 틀에 꽉 차게 넣고, 크기를 달리해 엇갈려 놓는다.
+   - 이름은 모두 f-로 시작한다(css/home.css의 칸 이름과 섞이지 않게). */
+
+.front {
+  /* 양옆 여백과 본문 폭. PC는 폭 1200px 안에 놓는다 */
+  --fe: max(56px, calc((100vw - 1200px) / 2));
+  --fw: calc(100vw - 2 * var(--fe));
+  padding-bottom: 0;
+}
+
+.front h2,
+.front h3,
+.front blockquote {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+:where(.front) p {
+  margin: 0;
+}
+
+.front .f-wrap {
+  margin-left: var(--fe);
+  margin-right: var(--fe);
+}
+
+/* 그림 틀: 각진 모서리, 그림이 꽉 찬다. 영상은 같은 그림 위에 꼭 맞게 겹친다 */
+.front .f-pic {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.front .f-pic img,
+.front .f-pic video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 면 */
+.front .f-paper {
+  background: var(--paper);
+  color: var(--flame-ink);
+}
+
+.front .f-wood {
+  background: var(--table-wood);
+}
+
+.front .f-paper a.link {
+  color: var(--flame-ink);
+  text-decoration-color: var(--paper-line);
+}
+
+.front .f-paper a.link:hover {
+  text-decoration-color: var(--flame-ink);
+}
+
+/* 구역 제목 */
+.front .f-title {
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 1.22;
+}
+
+.front .f-desc {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+/* ── 첫 화면 ─────────────────────────────── */
+.front .f-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 660px;
+  overflow: hidden;
+}
+
+.front .f-world,
+.front .f-world picture,
+.front .f-world img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* 문이 글 오른쪽에 오도록 그림을 옆으로 민다. 문의 가운데가 아래 구역의 세로 그림 가운데와 맞는다 */
+.front .f-world {
+  transform: translateX(calc(var(--fe) + var(--fw) * 0.7975 - 50vw));
+}
+
+.front .f-world img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.front .f-world .on {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.lit .front .f-world .on {
+  opacity: 1;
+}
+
+.front .f-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--night) 24vw, var(--shade-mid) 44vw, var(--clear) 60vw),
+    linear-gradient(0deg, var(--night), var(--clear) 20%);
+  pointer-events: none;
+}
+
+.front .f-lead {
+  position: absolute;
+  z-index: 1;
+  left: var(--fe);
+  top: 50%;
+  transform: translateY(-46%);
+  width: min(660px, 50vw);
+}
+
+.front .f-lead h2 {
+  font-size: clamp(40px, 4.5vw, 68px);
+  line-height: 1.22;
+  white-space: nowrap;
+}
+
+.front .f-sub {
+  margin-top: 22px;
+  max-width: 24em;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.front .f-acts {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.front a.f-ghost {
+  min-height: var(--tap);
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 980px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.front a.f-ghost:hover {
+  border-color: var(--dim);
+}
+
+.front .f-state {
+  margin-top: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.front .f-state i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.lit .front .f-state i {
+  background: var(--flame);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+/* 오른쪽 가장자리의 세로 글귀 */
+.front .f-side {
+  position: absolute;
+  z-index: 1;
+  right: 30px;
+  bottom: 12vh;
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  letter-spacing: 0.42em;
+  color: var(--faint);
+}
+
+/* ── 듣는 사람: 편지지 면. 그림이 첫 화면과의 경계를 걸친다 ─── */
+.front .f-letter-in {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--fw) * 0.405);
+  column-gap: calc(var(--fw) * 0.16);
+}
+
+.front .f-letter-text {
+  padding: 124px 0 96px;
+}
+
+.front .f-label {
+  display: inline-block;
+  padding-top: 18px;
+  border-top: 2px solid var(--flame-ink);
+  font-family: var(--loud);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.front .f-label {
+  font-family: var(--loud);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.front .f-letter blockquote {
+  margin-top: 34px;
+  max-width: 13.5em;
+  font-size: clamp(28px, 2.95vw, 42px);
+  line-height: 1.55;
+}
+
+.front .f-by {
+  margin-top: 34px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.front .f-by strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.front .f-letter .link {
+  margin-top: 14px;
+}
+
+.front .f-letter-pics {
+  position: relative;
+  align-self: start;
+}
+
+.front .f-pic.f-tall {
+  aspect-ratio: 486 / 660;
+  margin-top: -132px;
+  z-index: 2;
+}
+
+.front .f-pic.f-small {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--fw) * -0.105);
+  bottom: -64px;
+  width: calc(var(--fw) * 0.19);
+  aspect-ratio: 1 / 1.04;
+  border: 12px solid var(--paper);
+}
+
+.front .f-letter {
+  padding-bottom: 72px;
+}
+
+/* ── 이런 곳입니다: 밤 면. 나무색 글 상자와 크기가 다른 그림 둘 ─── */
+.front .f-about {
+  padding-bottom: 124px;
+}
+
+.front .f-about-top {
+  position: relative;
+  height: calc(var(--fw) * 0.45 + 372px);
+}
+
+.front .f-box {
+  position: absolute;
+  left: 0;
+  top: 96px;
+  width: calc(var(--fe) + var(--fw) * 0.5);
+  height: 292px;
+  padding: 0 48px 0 var(--fe);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--table-wood);
+}
+
+.front .f-box .f-desc {
+  color: var(--soft);
+}
+
+.front .f-pic.f-big {
+  position: absolute;
+  right: var(--fe);
+  top: 246px;
+  width: calc(var(--fw) * 0.575);
+  aspect-ratio: 690 / 540;
+}
+
+.front .f-pic.f-beside {
+  position: absolute;
+  left: calc(var(--fe) + var(--fw) * 0.085);
+  top: 428px;
+  width: calc(var(--fw) * 0.3);
+  aspect-ratio: 360 / 450;
+}
+
+.front .f-facts {
+  margin-top: 64px;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 28px;
+}
+
+.front .f-facts li {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.front .f-facts h3 {
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.front .f-facts p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+
+/* ── 이용 순서: 나무 면. 큰 그림과 번호 목록 ─────────── */
+.front .f-flow {
+  padding: 120px 0 128px;
+}
+
+.front .f-flow-in {
+  display: grid;
+  grid-template-columns: calc(var(--fw) * 0.405) 1fr;
+  column-gap: calc(var(--fw) * 0.1);
+}
+
+.front .f-flow .f-desc {
+  color: var(--soft);
+}
+
+.front .f-pic.f-door {
+  margin-top: 44px;
+  aspect-ratio: 486 / 600;
+  overflow: visible;
+}
+
+/* 그림 모서리에 겹친 둥근 표시 */
+.front .f-badge {
+  position: absolute;
+  z-index: 2;
+  right: -58px;
+  top: -58px;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--flame);
+  color: var(--flame-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.front .f-badge strong {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.front .f-steps {
+  margin: 0;
+  padding: 152px 0 0;
+  list-style: none;
+}
+
+.front .f-steps li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.front .f-steps li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.front .f-steps .f-n {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--table-wood);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.front .f-steps h3 {
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.front .f-steps p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.front .f-flow .f-more {
+  margin: 18px 0 0 64px;
+}
+
+/* ── 끝나면 지워집니다: 세로 이름 띠와 화면 가득한 그림 ─── */
+.front .f-band {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  height: min(640px, 56vw);
+}
+
+.front .f-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--flame-ink);
+  writing-mode: vertical-rl;
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.front .f-band-pic {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.front .f-band-pic picture,
+.front .f-band-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.front .f-band-pic img {
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+.front .f-band-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--night) 8%, var(--clear) 52%);
+}
+
+.front .f-band-text {
+  position: absolute;
+  z-index: 1;
+  left: clamp(40px, 6vw, 88px);
+  bottom: clamp(48px, 7vw, 92px);
+  width: min(460px, 44%);
+}
+
+.front .f-band-text h2 {
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1.2;
+}
+
+.front .f-band-text p {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.front .f-band-text .link {
+  margin-top: 14px;
+}
+
+/* ── 자주 묻는 질문: 밤 면. 제목 왼쪽, 목록 오른쪽 ─────── */
+.front .f-faq {
+  padding: 132px 0 0;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  column-gap: 88px;
+  align-items: start;
+}
+
+.front .f-faq .link {
+  margin-top: 12px;
+}
+
+.front .f-faq ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.front .f-faq li {
+  border-bottom: 1px solid var(--line);
+}
+
+.front .f-faq li a {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.front .f-faq li a::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-right: 1.5px solid var(--dim);
+  border-bottom: 1.5px solid var(--dim);
+  transform: rotate(-45deg);
+  transition: transform 0.25s ease;
+}
+
+.front .f-faq li a:hover::after {
+  transform: translateX(5px) rotate(-45deg);
+}
+
+/* ── 예약: 편지지 면. 편지 그림이 경계를 걸친다 ──────── */
+.front .f-book {
+  margin-top: 210px;
+}
+
+.front .f-book-in {
+  display: grid;
+  grid-template-columns: calc(var(--fw) * 0.405) 1fr;
+  column-gap: calc(var(--fw) * 0.1);
+}
+
+.front .f-pic.f-env {
+  aspect-ratio: 486 / 500;
+  margin-top: -96px;
+  align-self: start;
+}
+
+.front .f-book-text {
+  padding: 104px 0 116px;
+}
+
+.front .f-book-text h2 {
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.22;
+}
+
+.front .f-book-text p {
+  margin-top: 18px;
+  max-width: 25em;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.front a.f-dark {
+  min-height: var(--tap);
+  padding: 0 26px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 980px;
+  background: var(--flame-ink);
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.front .f-book-text .f-note {
+  margin-top: 22px;
+  font-size: 14px;
+  opacity: 0.78;
+}
+
+/* ── 휴대폰 ─────────────────────────────── */
+@media (max-width: 833px) {
+  .front {
+    --fe: 20px;
+  }
+
+  .front .f-title {
+    font-size: 30px;
+  }
+
+  .front .f-desc {
+    font-size: 16px;
+  }
+
+  /* 첫 화면: 그림은 위쪽, 글은 아래쪽 */
+  .front .f-hero {
+    min-height: 0;
+  }
+
+  .front .f-world {
+    transform: none;
+    bottom: 30%;
+    height: 70%;
+  }
+
+  .front .f-world img {
+    object-position: 50% 0%;
+  }
+
+  .front .f-hero::after {
+    background: linear-gradient(0deg, var(--night) 36%, var(--veil) 48%, var(--clear) 66%);
+  }
+
+  .front .f-lead {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 96px;
+    width: auto;
+    transform: none;
+  }
+
+  .front .f-lead h2 {
+    font-size: clamp(30px, 8.6vw, 38px);
+  }
+
+  .front .f-sub {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .front .f-acts {
+    margin-top: 22px;
+  }
+
+  .front .f-state {
+    margin-top: 18px;
+  }
+
+  .front .f-side {
+    display: none;
+  }
+
+  /* 듣는 사람 */
+  .front .f-letter {
+    padding-bottom: 72px;
+  }
+
+  .front .f-letter-in {
+    grid-template-columns: 1fr;
+  }
+
+  .front .f-letter-pics {
+    order: -1;
+    width: calc(66% + 20px);
+    margin-left: auto;
+    margin-right: -20px;
+  }
+
+  .front .f-pic.f-tall {
+    margin-top: -56px;
+    aspect-ratio: 5 / 6.6;
+  }
+
+  .front .f-pic.f-small {
+    left: -46%;
+    bottom: -40px;
+    width: 58%;
+    border-width: 8px;
+  }
+
+  .front .f-letter-text {
+    padding: 88px 0 0;
+  }
+
+  .front .f-letter blockquote {
+    margin-top: 26px;
+    font-size: 25px;
+    line-height: 1.6;
+  }
+
+  /* 이런 곳입니다 */
+  .front .f-about {
+    padding-bottom: 84px;
+  }
+
+  .front .f-about-top {
+    height: auto;
+  }
+
+  .front .f-box,
+  .front .f-pic.f-big,
+  .front .f-pic.f-beside {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+  }
+
+  .front .f-box {
+    width: calc(100% - 44px);
+    height: auto;
+    margin-top: 72px;
+    padding: 40px 24px 84px 20px;
+  }
+
+  .front .f-pic.f-big {
+    width: calc(100% - 20px);
+    margin: -44px 0 0 20px;
+    aspect-ratio: 6 / 5;
+  }
+
+  .front .f-pic.f-beside {
+    width: 60%;
+    margin: 12px 0 0 20px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .front .f-facts {
+    margin-top: 44px;
+    grid-template-columns: 1fr;
+  }
+
+  .front .f-facts li {
+    padding: 20px 0 22px;
+  }
+
+  .front .f-facts h3 {
+    font-size: 20px;
+  }
+
+  .front .f-facts p {
+    margin-top: 6px;
+  }
+
+  /* 이용 순서 */
+  .front .f-flow {
+    padding: 76px 0 84px;
+  }
+
+  .front .f-flow-in {
+    grid-template-columns: 1fr;
+  }
+
+  .front .f-pic.f-door {
+    margin-top: 56px;
+    width: calc(100% - 44px);
+    aspect-ratio: 5 / 5.6;
+  }
+
+  .front .f-badge {
+    right: -44px;
+    top: -40px;
+    width: 104px;
+    height: 104px;
+    font-size: 13px;
+  }
+
+  .front .f-badge strong {
+    font-size: 22px;
+  }
+
+  .front .f-steps {
+    padding-top: 40px;
+  }
+
+  .front .f-steps li {
+    grid-template-columns: 54px 1fr;
+    padding: 22px 0;
+  }
+
+  .front .f-steps .f-n {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .front .f-steps h3 {
+    font-size: 19px;
+  }
+
+  .front .f-flow .f-more {
+    margin-left: 54px;
+  }
+
+  /* 끝나면 지워집니다 */
+  .front .f-band {
+    grid-template-columns: 56px 1fr;
+    height: 470px;
+  }
+
+  .front .f-mark {
+    font-size: 23px;
+  }
+
+  .front .f-band-pic img {
+    object-position: 50% 50%;
+  }
+
+  .front .f-band-pic::after {
+    background: linear-gradient(0deg, var(--night) 12%, var(--veil) 38%, var(--clear) 66%);
+  }
+
+  .front .f-band-text {
+    left: 20px;
+    right: 20px;
+    bottom: 26px;
+    width: auto;
+  }
+
+  .front .f-band-text h2 {
+    font-size: 34px;
+  }
+
+  .front .f-band-text p {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  /* 자주 묻는 질문 */
+  .front .f-faq {
+    padding-top: 84px;
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+
+  .front .f-faq li a {
+    min-height: 66px;
+    font-size: 17px;
+  }
+
+  /* 예약 */
+  .front .f-book {
+    margin-top: 132px;
+  }
+
+  .front .f-book-in {
+    grid-template-columns: 1fr;
+  }
+
+  .front .f-pic.f-env {
+    width: 70%;
+    margin-top: -64px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .front .f-book-text {
+    padding: 40px 0 72px;
+  }
+
+  .front .f-book-text h2 {
+    font-size: 32px;
+  }
+
+  .front .f-book-text p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front .f-world .on,
+  .front .f-faq li a::after {
+    transition: none;
+  }
+}

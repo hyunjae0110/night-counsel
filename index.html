@@ -33,125 +33,168 @@
 <script type="importmap">
 {
   "imports": {
-    "./js/cards.js": "./js/cards.js?v=20",
-    "./js/chat.js": "./js/chat.js?v=20",
-    "./js/copy.js": "./js/copy.js?v=20",
-    "./js/firebase.js": "./js/firebase.js?v=20",
-    "./js/session.js": "./js/session.js?v=20",
-    "./js/site.js": "./js/site.js?v=20",
-    "./js/sound.js": "./js/sound.js?v=20",
-    "./js/tarot.js": "./js/tarot.js?v=20"
+    "./js/cards.js": "./js/cards.js?v=21",
+    "./js/chat.js": "./js/chat.js?v=21",
+    "./js/copy.js": "./js/copy.js?v=21",
+    "./js/firebase.js": "./js/firebase.js?v=21",
+    "./js/session.js": "./js/session.js?v=21",
+    "./js/site.js": "./js/site.js?v=21",
+    "./js/sound.js": "./js/sound.js?v=21",
+    "./js/tarot.js": "./js/tarot.js?v=21"
   }
 }
 </script>
-<link rel="stylesheet" href="css/tokens.css?v=20">
-<link rel="stylesheet" href="css/base.css?v=20">
-<link rel="stylesheet" href="css/door.css?v=20">
-<link rel="stylesheet" href="css/site.css?v=20">
-<link rel="stylesheet" href="css/home.css?v=20">
-<link rel="stylesheet" href="css/room.css?v=20">
-<link rel="stylesheet" href="css/tarot.css?v=20">
+<link rel="stylesheet" href="css/tokens.css?v=21">
+<link rel="stylesheet" href="css/base.css?v=21">
+<link rel="stylesheet" href="css/door.css?v=21">
+<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/home.css?v=21">
+<link rel="stylesheet" href="css/front.css?v=21">
+<link rel="stylesheet" href="css/room.css?v=21">
+<link rel="stylesheet" href="css/tarot.css?v=21">
 </head>
 <body>
 
 <!-- 대문: 초대 링크 없이 온 사람이 보는 화면. 첫 화면은 글 없이 바깥 풍경 그림만 보인다.
      내용은 화면을 나눠 담는다(about, guide, promise, host, book). 메뉴와 맨 아래 정보는 js/site.js가 붙인다.
      문 상태 글은 js/guest.js가 채운다. -->
-<main id="home-view" class="home">
-
-  <section class="hero">
+<main id="home-view" class="home front">
+  <!-- 첫 화면: 문 그림 위에 큰 문장. 불 꺼진 그림 위에 불 켜진 그림이 겹친다 -->
+  <section class="f-hero">
     <h1 class="hide">밤의 작은 상담소</h1>
-    <!-- 세계: PC는 넓은 그림, 휴대폰은 세로 그림. 불 꺼진 그림 위에 불 켜진 그림이 겹친다. -->
-    <div class="world" aria-hidden="true">
+    <div class="f-world" aria-hidden="true">
       <picture class="off">
-        <source media="(min-width: 834px)" srcset="assets/home/world-wide-off.webp?v=20" width="1672" height="941">
-        <img src="assets/home/world-tall-off.webp?v=20" alt="" width="1000" height="1500">
+        <source media="(min-width: 834px)" srcset="assets/home/world-wide-off.webp?v=21" width="1672" height="941">
+        <img src="assets/home/world-tall-off.webp?v=21" width="1000" height="1500" alt="">
       </picture>
       <picture class="on">
-        <source media="(min-width: 834px)" srcset="assets/home/world-wide-on.webp?v=20" width="1672" height="941">
-        <img src="assets/home/stones.webp?v=20" alt="" width="1000" height="1500">
+        <source media="(min-width: 834px)" srcset="assets/home/world-wide-on.webp?v=21" width="1672" height="941">
+        <img src="assets/home/stones.webp?v=21" width="1000" height="1500" alt="">
       </picture>
     </div>
-    <p class="state" role="status"><i aria-hidden="true"></i><span class="js-state"></span></p>
-  </section>
-
-  <section class="say">
-    <h2>가만히 들어줄 사람이<br>필요한 밤.</h2>
-    <div class="acts"><a class="pill" href="book">예약 문의</a></div>
-    <p class="aside js-note"></p>
-  </section>
-
-  <!-- 소품 세 칸. 휴대폰에서는 옆으로 밀어 본다. -->
-  <section class="tiles block" aria-label="상담 안내">
-    <figure class="tile">
-      <img src="assets/home/candle.webp?v=20" alt="" width="900" height="1125" loading="lazy">
-      <!-- 같은 그림의 영상: 불꽃과 둘레의 빛만 움직인다 -->
-      <video class="motion" data-src="assets/home/candle.mp4?v=1"></video>
-      <figcaption><strong>1:1 상담</strong><span>모든 상담은 상담사와 일대일로 진행됩니다.</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <img src="assets/home/cards.webp?v=20" alt="" width="900" height="1125" loading="lazy">
-      <figcaption><strong>채팅과 타로</strong><span>채팅으로 이야기를 나누며, 원하시면 타로를 함께 봅니다.</span></figcaption>
-    </figure>
-    <figure class="tile">
-      <img src="assets/home/hourglass.webp?v=20" alt="" width="900" height="1125" loading="lazy">
-      <figcaption><strong>1회 30분</strong><span>상담 시간은 1회 30분이며, 사전 예약제로 운영됩니다.</span></figcaption>
-    </figure>
-  </section>
-
-  <section class="shot block">
-    <picture>
-      <source media="(min-width: 834px)" srcset="assets/home/window.webp?v=20" width="1672" height="941">
-      <img src="assets/home/window-tall.webp?v=20" alt="창가에 놓인 빈 의자와 촛불 켜진 탁자" width="1000" height="1500" loading="lazy">
-    </picture>
-    <div class="words">
-      <h2>사람이<br>듣습니다.</h2>
-      <a class="link" href="host">듣는 사람 보기</a>
+    <div class="f-lead">
+      <h2>가만히 들어줄 사람이<br>필요한 밤.</h2>
+      <p class="f-sub">밤의 작은 상담소는 정해진 밤에만 문을 여는 1:1 온라인 상담 공간입니다.</p>
+      <div class="f-acts"><a class="pill" href="book">예약 문의</a><a class="f-ghost" href="guide">이용 안내</a></div>
+      <p class="f-state" role="status"><i aria-hidden="true"></i><span class="js-state"></span></p>
     </div>
+    <p class="f-side" aria-hidden="true">정해진 밤에만 불이 켜집니다</p>
   </section>
 
-  <section class="stone band block">
-    <div class="words">
-      <h2>끝나면 지워집니다.</h2>
-      <p>상담이 종료되면 대화 내용과 카드는 서버에서 즉시 삭제됩니다.</p>
-      <a class="link" href="promise">약속 보기</a>
-    </div>
-    <div class="inset">
-      <img src="assets/home/promise.webp?v=20" alt="촛불과 쌓아 둔 카드, 모래시계" width="1500" height="1000" loading="lazy">
-      <!-- 같은 그림의 영상: 불꽃과 빛, 모래시계의 모래만 움직인다 -->
-      <video class="motion" data-src="assets/home/promise.mp4?v=1"></video>
-    </div>
-  </section>
-
-  <div class="pair block">
-    <section class="shot up">
-      <img src="assets/home/step-tall.webp?v=20" alt="문 아래 틈으로 빛이 새어 나오는 돌 디딤판" width="1000" height="1500" loading="lazy">
-      <div class="words">
-        <h2>이용 방법 안내</h2>
-        <a class="link" href="guide">이용 안내 보기</a>
+  <!-- 듣는 사람: present가 쓴 글에서 그대로 옮긴 한 문장(전체는 host.html) -->
+  <section class="f-letter f-paper">
+    <div class="f-wrap f-letter-in">
+      <div class="f-letter-text">
+        <h2 class="f-label">듣는 사람</h2>
+        <blockquote>망설이지 말고 같이 삶이란 이야기를 나누어 주시기를 희망합니다.</blockquote>
+        <p class="f-by"><strong>present</strong><br>충북대학교 심리학과 졸업. 타로 경력 1년 이상.</p>
+        <a class="link" href="host">글 전체 보기</a>
       </div>
-    </section>
-    <section class="shot wide">
+      <div class="f-letter-pics">
+        <figure class="f-pic f-tall"><img src="assets/home/cut-window-tall.webp?v=21" width="668" height="941" alt="돌벽의 창 아래, 촛불이 놓인 탁자와 의자" loading="lazy"></figure>
+        <figure class="f-pic f-small">
+          <img src="assets/home/cut-candle.webp?v=21" width="684" height="697" alt="" loading="lazy">
+          <video class="motion" data-src="assets/home/cut-candle.mp4?v=1"></video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이런 곳입니다 -->
+  <section class="f-about">
+    <div class="f-about-top">
+      <div class="f-box">
+        <h2 class="f-title">이런 곳입니다</h2>
+        <p class="f-desc">처음 오시는 분께 먼저 알려 드리는 네 가지입니다.</p>
+      </div>
+      <figure class="f-pic f-big">
+        <img src="assets/home/cut-table.webp?v=21" width="960" height="800" alt="탁자 위의 카드 한 벌, 촛불, 모래시계" loading="lazy">
+        <video class="motion" data-src="assets/home/cut-table.mp4?v=1"></video>
+      </figure>
+      <figure class="f-pic f-beside"><img src="assets/home/cut-room.webp?v=21" width="795" height="1000" alt="의자 둘이 마주 놓인 작은 방" loading="lazy"></figure>
+    </div>
+    <ul class="f-facts f-wrap">
+      <li><h3>사람이 직접 듣습니다</h3><p>모든 상담은 상담사 present가 일대일로 진행합니다.</p></li>
+      <li><h3>채팅과 타로</h3><p>채팅으로 이야기를 나누며, 원하시면 타로를 함께 봅니다.</p></li>
+      <li><h3>1회 30분, 무료</h3><p>상담 시간은 1회 30분이며 이용 요금은 없습니다.</p></li>
+      <li><h3>이름을 묻지 않습니다</h3><p>이름과 연락처를 수집하지 않으며, 회원가입 절차가 없습니다.</p></li>
+    </ul>
+  </section>
+
+  <!-- 이용 순서 -->
+  <section class="f-flow f-wood">
+    <div class="f-wrap f-flow-in">
+      <div>
+        <h2 class="f-title">이용 순서</h2>
+        <p class="f-desc">예약부터 상담 종료까지의 순서입니다.</p>
+        <figure class="f-pic f-door">
+          <img src="assets/home/cut-ajar.webp?v=21" width="752" height="941" alt="조금 열린 문 사이로 새어 나오는 불빛" loading="lazy">
+          <video class="motion" data-src="assets/home/cut-ajar.mp4?v=1"></video>
+          <span class="f-badge">이용 요금<strong>무료</strong></span>
+        </figure>
+      </div>
+      <div>
+        <ol class="f-steps">
+          <li><span class="f-n">1</span><div><h3>예약</h3><p>카카오톡 채널로 문의하시면 일정을 확인해 드립니다.</p></div></li>
+          <li><span class="f-n">2</span><div><h3>초대 링크</h3><p>예약 시간 10분 전에 초대 링크를 보내 드립니다.</p></div></li>
+          <li><span class="f-n">3</span><div><h3>이용 약속 확인</h3><p>입장 전에 이용 약속을 읽고 동의합니다.</p></div></li>
+          <li><span class="f-n">4</span><div><h3>상담</h3><p>30분 동안 채팅과 타로로 이야기를 나눕니다.</p></div></li>
+        </ol>
+        <a class="link f-more" href="guide">이용 안내 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 끝나면 지워집니다 -->
+  <section class="f-band">
+    <p class="f-mark" aria-hidden="true">밤의 작은 상담소</p>
+    <div class="f-band-pic">
       <picture>
-      <source media="(min-width: 834px)" srcset="assets/home/ajar.webp?v=20" width="1672" height="941">
-      <img src="assets/home/ajar-tall.webp?v=20" alt="살짝 열린 문과 디딤돌 위로 새어 나온 촛불빛" width="1000" height="1500" loading="lazy">
-    </picture>
-      <!-- 같은 장면의 영상: 문틈과 창의 빛, 풀만 움직인다. 넓은 화면에서만 보이고, 보일 때만 불러온다(js/site.js). -->
-      <video class="motion wide-only" data-src="assets/home/ajar.mp4?v=1"></video>
-      <div class="words">
-        <h2>사전 예약제로<br>운영됩니다.</h2>
-        <a class="link" href="book">예약 안내 보기</a>
+        <source media="(min-width: 834px)" srcset="assets/home/window.webp?v=21" width="1672" height="941">
+        <img src="assets/home/cut-window.webp?v=21" width="970" height="941" alt="" loading="lazy">
+      </picture>
+      <div class="f-band-text">
+        <h2>끝나면<br>지워집니다.</h2>
+        <p>상담이 종료되면 대화 내용과 카드는 서버에서 즉시 삭제됩니다.</p>
+        <a class="link" href="promise">약속 보기</a>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
+  <!-- 자주 묻는 질문 -->
+  <section class="f-faq f-wrap">
+    <div>
+      <h2 class="f-title">자주 묻는 질문</h2>
+      <p class="f-desc">더 궁금하신 내용은 이용 안내에서 확인하실 수 있습니다.</p>
+      <a class="link" href="guide?go=faq">전체 보기</a>
+    </div>
+    <ul>
+      <li><a href="guide?go=faq">상담은 실제 사람이 진행하나요?</a></li>
+      <li><a href="guide?go=faq">상담 내용이 저장되나요?</a></li>
+      <li><a href="guide?go=faq">타로를 잘 몰라도 이용할 수 있나요?</a></li>
+      <li><a href="guide?go=faq">이용 요금이 있나요?</a></li>
+    </ul>
+  </section>
+
+  <!-- 예약 -->
+  <section class="f-book f-paper">
+    <div class="f-wrap f-book-in">
+      <figure class="f-pic f-env"><img src="assets/home/cut-envelope.webp?v=21" width="846" height="866" alt="붉은 밀랍으로 봉한 편지" loading="lazy"></figure>
+      <div class="f-book-text">
+        <h2>예약은<br>카카오톡 채널에서.</h2>
+        <p>카카오톡 채널 「present의 밤」으로 문의해 주시면 일정을 확인한 뒤 예약을 도와드립니다.</p>
+        <div class="f-acts"><a class="f-dark" href="book">예약 안내 보기</a></div>
+        <p class="f-note js-note"></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- 문 화면. 아래 문구는 화면이 뜨는 동안만 보이고, 곧 js/copy.js의 문구로 바뀐다. -->
 <main id="door-view" class="door-screen">
   <div id="door-pic" class="door-pic" aria-hidden="true">
-    <img class="off" src="assets/door-off.jpg?v=20" alt="" width="640" height="640">
-    <img class="on" src="assets/door-on.jpg?v=20" alt="" width="640" height="640">
+    <img class="off" src="assets/door-off.jpg?v=21" alt="" width="640" height="640">
+    <img class="on" src="assets/door-on.jpg?v=21" alt="" width="640" height="640">
   </div>
   <p class="name">밤의 작은 상담소</p>
   <h1 id="door-title">문을 살피는 중이에요</h1>
@@ -193,6 +236,6 @@
 </main>
 
 <noscript><p class="lead" style="margin:24px auto;text-align:center">이 페이지는 자바스크립트를 켜야 열려요.</p></noscript>
-<script type="module" src="js/guest.js?v=20"></script>
+<script type="module" src="js/guest.js?v=21"></script>
 </body>
 </html>
