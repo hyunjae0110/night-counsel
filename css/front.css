@@ -650,19 +650,307 @@
   color: var(--dim);
 }
 
-/* 대문에서는 맨 아래 정보의 그린 그림(멀리 선 문)을 쓰지 않는다 */
-.front ~ .site-foot {
-  min-height: 0;
-  padding-bottom: 56px;
-  background: var(--night);
+/* ── 나눈 화면: 맨 위의 사진 한 장과 큰 제목, 그 아래의 구역들 ─────── */
+.front.page {
+  padding-bottom: 120px;
 }
 
-.front ~ .site-foot video {
+.front .f-top {
+  position: relative;
+  min-height: min(64svh, 620px);
+  padding: calc(var(--site-nav) + 96px) 0 76px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.front .f-top::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--night) 0%, var(--navy-veil) 46%, var(--shade-mid) 100%);
+}
+
+.front .f-top > .f-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.front .f-top h1 {
+  margin: 14px 0 0;
+  font-family: var(--display);
+  font-size: clamp(36px, 4.3vw, 62px);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
+}
+
+.front .f-top .f-note {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.front .f-sec {
+  padding-top: 104px;
+}
+
+.front .f-top + .f-sec {
+  padding-top: 84px;
+}
+
+/* 왼쪽에 제목, 오른쪽에 내용 */
+.front .f-cols {
+  display: grid;
+  grid-template-columns: 0.62fr 1fr;
+  column-gap: 72px;
+  align-items: start;
+}
+
+.front .f-h {
+  margin: 0;
+  font-family: var(--loud);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.front .f-cols.f-info {
+  padding-bottom: 0;
+}
+
+.front .f-cols.f-info dl {
+  margin-top: 0;
+}
+
+/* 소개의 글과 옆 그림 */
+.front .f-say {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 300;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.front .f-say p + p {
+  margin-top: 1em;
+}
+
+.front .f-say + .f-side {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.front .f-pic.f-side {
+  aspect-ratio: 4 / 4.6;
+}
+
+/* 번호가 붙은 절차 */
+.front .f-flow {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.front .f-flow li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  padding: 24px 0 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.front .f-flow .f-n,
+.front .f-vows .f-n {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--flame);
+}
+
+.front .f-flow strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.front .f-flow div > span {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.front .f-fine {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+/* 한 줄씩 선으로 나뉜 목록 */
+.front .f-rows {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.front .f-rows li {
+  padding: 21px 0 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* 반투명 칸(유의사항) */
+.front .f-glass {
+  padding: 44px 48px 46px;
+  border: 1px solid var(--line);
+  background: var(--navy);
+}
+
+.front .f-dots {
+  margin-top: 22px;
+  padding-left: 1.1em;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--soft);
+}
+
+.front .f-dots li + li {
+  margin-top: 8px;
+}
+
+/* 자주 묻는 질문: 눌러서 펼친다 */
+.front .f-q {
+  border-top: 1px solid var(--ink);
+}
+
+.front .f-q details {
+  border-bottom: 1px solid var(--line);
+}
+
+.front .f-q summary {
+  min-height: 70px;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.front .f-q summary::-webkit-details-marker {
   display: none;
 }
 
-.front ~ .site-foot::before {
-  display: none;
+.front .f-q summary::after {
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  background:
+    linear-gradient(var(--dim), var(--dim)) 50% 50% / 100% 1.5px no-repeat,
+    linear-gradient(var(--dim), var(--dim)) 50% 50% / 1.5px 100% no-repeat;
+  transition: transform 0.25s ease;
+}
+
+.front .f-q details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.front .f-q details p {
+  padding: 0 40px 26px 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--soft);
+}
+
+/* 약속 세 가지 */
+.front .f-vows {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.front .f-vows li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: baseline;
+  padding: 40px 0 42px;
+  border-bottom: 1px solid var(--line);
+}
+
+.front .f-vows p {
+  font-family: var(--display);
+  font-size: clamp(21px, 2.1vw, 29px);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* 듣는 사람의 글(present가 쓴 글. 문장은 host.html에 있다) */
+.front .f-hostbox {
+  grid-template-columns: 1fr 0.56fr;
+}
+
+.front .host .letter {
+  max-width: 33em;
+  font-family: var(--display);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.95;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.front .host .letter p + p {
+  margin-top: 1.15em;
+}
+
+.front .host .sign {
+  margin-top: 34px;
+  line-height: 0;
+}
+
+.front .host .sign svg {
+  display: block;
+  width: auto;
+  height: 64px;
+}
+
+.front .host .career {
+  margin-top: 40px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.front .host .fine {
+  max-width: 30em;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+
+/* 다음 화면으로 */
+.front .f-next {
+  margin-top: 72px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* ── 휴대폰 ─────────────────────────────── */
@@ -875,8 +1163,93 @@
     font-size: 24px;
   }
 
-  .front ~ .site-foot {
-    padding-bottom: 40px;
+  /* 나눈 화면 */
+  .front.page {
+    padding-bottom: 80px;
+  }
+
+  .front .f-top {
+    min-height: 56svh;
+    padding: calc(var(--site-nav) + 72px) 0 48px;
+  }
+
+  .front .f-top h1 {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .front .f-sec,
+  .front .f-top + .f-sec {
+    padding-top: 64px;
+  }
+
+  .front .f-cols,
+  .front .f-hostbox {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .front .f-h {
+    font-size: 22px;
+  }
+
+  .front .f-say,
+  .front .f-say + .f-side {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .front .f-say {
+    font-size: 18px;
+  }
+
+  .front .f-pic.f-side {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .front .f-flow li {
+    grid-template-columns: 40px 1fr;
+    padding: 20px 0 21px;
+  }
+
+  .front .f-rows li {
+    padding: 18px 0 19px;
+    font-size: 16px;
+  }
+
+  .front .f-glass {
+    padding: 30px 22px 32px;
+  }
+
+  .front .f-dots {
+    font-size: 15px;
+  }
+
+  .front .f-q summary {
+    min-height: 64px;
+    font-size: 17px;
+  }
+
+  .front .f-q details p {
+    padding-right: 0;
+    font-size: 15px;
+  }
+
+  .front .f-vows li {
+    grid-template-columns: 40px 1fr;
+    padding: 28px 0 30px;
+  }
+
+  .front .host .letter {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .front .host .sign svg {
+    height: 56px;
+  }
+
+  .front .f-next {
+    margin-top: 48px;
   }
 }
 
@@ -885,7 +1258,8 @@
   .front .f-five .f-pic img,
   .front a.f-door img,
   .front a.f-line,
-  .front .f-faq li a {
+  .front .f-faq li a,
+  .front .f-q summary::after {
     transition: none;
   }
 }

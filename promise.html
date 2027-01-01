@@ -18,50 +18,39 @@
 <script type="importmap">
 {
   "imports": {
-    "./js/copy.js": "./js/copy.js?v=22"
+    "./js/copy.js": "./js/copy.js?v=23"
   }
 }
 </script>
-<link rel="stylesheet" href="css/tokens.css?v=22">
-<link rel="stylesheet" href="css/base.css?v=22">
-<link rel="stylesheet" href="css/site.css?v=22">
-<link rel="stylesheet" href="css/home.css?v=22">
+<link rel="stylesheet" href="css/tokens.css?v=23">
+<link rel="stylesheet" href="css/base.css?v=23">
+<link rel="stylesheet" href="css/site.css?v=23">
+<link rel="stylesheet" href="css/home.css?v=23">
+<link rel="stylesheet" href="css/front.css?v=23">
 </head>
 <body class="doc-page">
 
 <!-- 대문에서 갈라져 나온 화면. 글은 이 파일에 직접 적는다. 메뉴와 맨 아래 정보는 js/site.js가 붙인다. -->
-<main class="home page">
-
-  <section class="plate keep">
-    <img class="pic" src="assets/home/promise.webp?v=22" alt="촛불과 쌓아 둔 카드, 모래시계" width="1500" height="1000">
-    <video class="motion pic" data-src="assets/home/promise.mp4?v=1"></video>
-    <div class="words">
+<main class="home front page">
+  <section class="f-top">
+    <img class="f-back" src="assets/home/p-wave-wide.webp?v=23" width="2000" height="1080" alt="">
+    <div class="f-wrap">
+      <p class="f-eye">약속</p>
       <h1>끝나면<br>지워집니다.</h1>
     </div>
   </section>
-
-  <!-- 같은 방의 불 켜진 그림과 불 꺼진 그림 -->
-  <div class="duo block">
-    <figure><img src="assets/home/chairs.webp?v=22" alt="촛불이 켜진 탁자와 두 의자" width="1500" height="1000" loading="lazy"><figcaption>상담 중</figcaption></figure>
-    <figure><img src="assets/home/chairs-off.webp?v=22" alt="촛불이 꺼진 같은 탁자와 두 의자" width="1500" height="1000" loading="lazy"><figcaption>상담 종료 후</figcaption></figure>
-  </div>
-
-  <section class="stone block" aria-label="약속">
-    <ul class="vows">
-      <li>상담이 종료되면 대화 내용과 카드는 서버에서 즉시 삭제됩니다.</li>
-      <li>이름과 연락처를 수집하지 않으며, 회원가입 절차가 없습니다.</li>
-      <li>모든 상담은 상담사 present가 직접 진행하며, AI가 답변을 대신하지 않습니다.</li>
-    </ul>
+  <section class="f-sec f-wrap" aria-label="약속">
+    <ol class="f-vows">
+      <li><span class="f-n">1</span><p>상담이 종료되면 대화 내용과 카드는 서버에서 즉시 삭제됩니다.</p></li>
+      <li><span class="f-n">2</span><p>이름과 연락처를 수집하지 않으며, 회원가입 절차가 없습니다.</p></li>
+      <li><span class="f-n">3</span><p>모든 상담은 상담사 present가 직접 진행하며, AI가 답변을 대신하지 않습니다.</p></li>
+    </ol>
   </section>
-
-  <p class="after"><a class="link" href="privacy">개인정보 처리방침</a></p>
-
-  <a class="next block" href="host"><span>듣는 사람 보기</span><img src="assets/home/window.webp?v=22" alt="" width="1672" height="941" loading="lazy"></a>
-
+  <p class="f-next f-wrap"><a class="f-line" href="privacy">개인정보 처리방침</a><a class="f-line" href="host">듣는 사람 보기</a></p>
 </main>
 
 <script type="module">
-  import { mountSite } from './js/site.js?v=22';
+  import { mountSite } from './js/site.js?v=23';
   mountSite().arrive();
 </script>
 </body>

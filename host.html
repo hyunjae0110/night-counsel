@@ -18,29 +18,29 @@
 <script type="importmap">
 {
   "imports": {
-    "./js/copy.js": "./js/copy.js?v=22"
+    "./js/copy.js": "./js/copy.js?v=23"
   }
 }
 </script>
-<link rel="stylesheet" href="css/tokens.css?v=22">
-<link rel="stylesheet" href="css/base.css?v=22">
-<link rel="stylesheet" href="css/site.css?v=22">
-<link rel="stylesheet" href="css/home.css?v=22">
+<link rel="stylesheet" href="css/tokens.css?v=23">
+<link rel="stylesheet" href="css/base.css?v=23">
+<link rel="stylesheet" href="css/site.css?v=23">
+<link rel="stylesheet" href="css/home.css?v=23">
+<link rel="stylesheet" href="css/front.css?v=23">
 </head>
 <body class="doc-page">
 
 <!-- 대문에서 갈라져 나온 화면. 글은 이 파일에 직접 적는다. 메뉴와 맨 아래 정보는 js/site.js가 붙인다. -->
-<main class="home page">
-
-  <section class="plate low who">
-    <img class="pic" src="assets/home/window.webp?v=22" alt="창가에 놓인 빈 의자와 촛불 켜진 탁자" width="1672" height="941">
-    <div class="words">
+<main class="home front page">
+  <section class="f-top">
+    <img class="f-back" src="assets/home/p-window-wide.webp?v=23" width="2200" height="1257" alt="">
+    <div class="f-wrap">
+      <p class="f-eye">밤의 작은 상담소</p>
       <h1>듣는 사람</h1>
     </div>
   </section>
-
   <!-- 아래 글은 present가 직접 쓴 글이다. 오탈자 말고는 고치지 않는다(docs/guidelines.md). 서명은 손글씨를 딴 선 그림이다(assets/hand/sign.svg). -->
-  <div class="letterbox block">
+  <div class="f-sec f-wrap f-cols f-hostbox">
     <section class="host" aria-label="듣는 사람의 글">
       <div class="letter">
         <p>제가 이 방을 연 이유는 내일이 오지 않기를 바랐던 수많은 순간들이 저에게도 있었기 때문입니다.</p>
@@ -52,18 +52,13 @@
       <p class="career">충북대학교 심리학과 졸업. 타로 경력 1년 이상.</p>
       <p class="fine">본 서비스는 고민 상담을 위한 공간이며, 의료 행위나 심리치료·진단을 대신하지 않습니다.</p>
     </section>
-    <div class="side" aria-hidden="true">
-      <div class="cell"><img src="assets/home/candle.webp?v=22" alt="" width="900" height="1125" loading="lazy"><video class="motion" data-src="assets/home/candle.mp4?v=1"></video></div>
-      <div class="cell"><img src="assets/home/chairback.webp?v=22" alt="" width="900" height="1125" loading="lazy"></div>
-    </div>
+    <div class="f-pic f-side" aria-hidden="true"><img src="assets/home/p-curtain.webp?v=23" width="900" height="1125" alt="" loading="lazy"></div>
   </div>
-
-  <a class="next block" href="book"><span>예약 보기</span><img src="assets/home/ajar-tall.webp?v=22" alt="" width="1000" height="1500" loading="lazy"></a>
-
+  <p class="f-next f-wrap"><a class="f-line" href="book">예약 보기</a></p>
 </main>
 
 <script type="module">
-  import { mountSite } from './js/site.js?v=22';
+  import { mountSite } from './js/site.js?v=23';
   mountSite().arrive();
 </script>
 </body>
