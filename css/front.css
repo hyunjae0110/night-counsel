@@ -225,7 +225,7 @@
   background: var(--line);
 }
 
-/* ── 상담 안내: 세로 사진 다섯 장 ───────────────── */
+/* ── 상담 안내: 사진 다섯 칸 ─────────────────── */
 .front .f-intro {
   padding: 132px 0 140px;
 }
@@ -239,46 +239,215 @@
   letter-spacing: -0.03em;
 }
 
-.front .f-five {
+/* 다섯 칸 가운데 한 칸(.on)만 넓게 펼쳐진다. 나머지는 좁은 띠로 서서 제목만 보인다.
+   누르거나 마우스를 올리면 그 칸이 펼쳐진다(js/site.js의 mountFan). */
+.front .f-fan {
+  --fan-gap: 10px;
+  --fan-on: 3.6;
   margin-top: 48px;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  column-gap: 18px;
+  display: flex;
+  gap: var(--fan-gap);
+  height: clamp(460px, 41vw, 560px);
 }
 
-.front .f-five .f-pic {
-  aspect-ratio: 3 / 4.1;
+.front .f-fan li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--navy);
+  cursor: pointer;
+  transition: flex-grow 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 
-.front .f-five .f-pic img {
-  transition: transform 1.2s ease;
+.front .f-fan li.on {
+  flex-grow: var(--fan-on);
+  cursor: default;
 }
 
-.front .f-five li:hover .f-pic img {
-  transform: scale(1.04);
+.front .f-fan img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.44;
+  transition: opacity 0.6s ease;
 }
 
-.front .f-tag {
-  margin-top: 20px;
+.front .f-fan li.on img,
+.front .f-fan li:hover img {
+  opacity: 1;
+}
+
+/* 글이 놓이는 아래쪽을 밤 색으로 덮는다 */
+.front .f-fan li::after {
+  content: "";
+  position: absolute;
+  inset: 34% 0 0;
+  background: linear-gradient(to top, var(--night) 0%, var(--navy-veil) 44%, var(--clear) 100%);
+  pointer-events: none;
+}
+
+/* 접힌 칸의 더하기 표시 */
+.front .f-fan li::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 22px;
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 50% / 100% 1.5px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 50% 50% / 1.5px 100% no-repeat;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.front .f-fan li.on::before {
+  opacity: 0;
+}
+
+.front .f-fan .f-cap {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 18px 18px;
+}
+
+.front .f-fan li.on .f-cap {
+  padding: 0 34px 30px;
+}
+
+.front .f-fan .f-tag {
+  margin: 0;
   font-size: 13px;
-  color: var(--faint);
+  color: var(--dim);
 }
 
-.front .f-five h3 {
-  margin: 8px 0 0;
+.front .f-fan h3 {
+  margin: 0;
   font-family: var(--loud);
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.02em;
 }
 
-.front .f-five li > p:last-child {
-  margin-top: 12px;
-  font-size: 14px;
+.front .f-fan li.on h3 {
+  font-size: 26px;
+}
+
+.front .f-fan button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--ink);
+  text-align: left;
+  word-break: keep-all;
+  cursor: inherit;
+}
+
+.front .f-fan button:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 2px;
+}
+
+/* 설명은 펼쳐진 칸에만 있다. 폭은 펼쳐진 칸의 안쪽 폭으로 고정해, 칸이 넓어지는 동안 줄이 다시 나뉘지 않게 한다 */
+.front .f-fan .f-more {
+  display: none;
+  width: calc((100vw - var(--fe) * 2 - var(--fan-gap) * 4) * var(--fan-on) / (var(--fan-on) + 4) - 68px);
+  max-width: 30em;
+  font-size: 15px;
   line-height: 1.7;
-  color: var(--dim);
+  color: var(--soft);
+}
+
+.front .f-fan li.on .f-more {
+  display: block;
+}
+
+/* 칸이 바뀌는 동안 글은 잠깐 사라졌다가 자리가 잡힌 뒤에 나타난다(이름이 둘인 것은 칸이 바뀔 때마다 다시 돌게 하려는 것) */
+@keyframes f-cap-on {
+  0%, 42% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes f-cap-off {
+  0%, 42% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.front .f-fan.live li.on .f-cap {
+  animation: f-cap-on 0.6s ease both;
+}
+
+.front .f-fan.live li:not(.on) .f-cap {
+  animation: f-cap-off 0.6s ease both;
+}
+
+/* 폭이 좁으면 위아래로 쌓고, 누른 칸의 높이가 늘어난다 */
+@media (max-width: 1023px) {
+  .front .f-fan {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+  }
+
+  .front .f-fan li {
+    flex: none;
+    height: 92px;
+    transition: height 0.5s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+
+  .front .f-fan li.on {
+    flex: none;
+    height: 330px;
+  }
+
+  .front .f-fan li::after {
+    inset: 0;
+    background: linear-gradient(to top, var(--night) 0%, var(--navy-veil) 56%, var(--clear) 100%);
+  }
+
+  /* 펼쳐진 칸은 사진이 잘 보이도록 아래쪽만 덮는다 */
+  .front .f-fan li.on::after {
+    inset: 34% 0 0;
+    background: linear-gradient(to top, var(--night) 0%, var(--navy-veil) 44%, var(--clear) 100%);
+  }
+
+  .front .f-fan li::before {
+    top: 40px;
+    right: 22px;
+  }
+
+  .front .f-fan .f-cap,
+  .front .f-fan li.on .f-cap {
+    padding: 0 20px 14px;
+  }
+
+  .front .f-fan li.on .f-cap {
+    padding-bottom: 24px;
+  }
+
+  .front .f-fan li.on h3 {
+    font-size: 22px;
+  }
+
+  .front .f-fan .f-more {
+    width: auto;
+  }
 }
 
 /* ── 이용 순서: 사진 바탕 위의 반투명 칸 ──────────── */
@@ -999,7 +1168,7 @@
     bottom: 34px;
   }
 
-  /* 상담 안내: 옆으로 밀어 보는 줄 */
+  /* 상담 안내 */
   .front .f-intro {
     padding: 84px 0 88px;
   }
@@ -1009,23 +1178,8 @@
     font-size: 32px;
   }
 
-  .front .f-five {
-    margin: 32px calc(var(--fe) * -1) 0;
-    padding: 0 var(--fe);
-    grid-template-columns: repeat(5, 68vw);
-    column-gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: var(--fe);
-    scrollbar-width: none;
-  }
-
-  .front .f-five::-webkit-scrollbar {
-    display: none;
-  }
-
-  .front .f-five li {
-    scroll-snap-align: start;
+  .front .f-fan {
+    margin-top: 32px;
   }
 
   /* 이용 순서 */
@@ -1255,11 +1409,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .front .f-sky .on,
-  .front .f-five .f-pic img,
+  .front .f-fan li,
+  .front .f-fan img,
+  .front .f-fan li::before,
   .front a.f-door img,
   .front a.f-line,
   .front .f-faq li a,
   .front .f-q summary::after {
     transition: none;
+  }
+
+  .front .f-fan.live li.on .f-cap,
+  .front .f-fan.live li:not(.on) .f-cap {
+    animation: none;
   }
 }

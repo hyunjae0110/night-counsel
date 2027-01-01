@@ -242,11 +242,11 @@
 | 파일 | 쓰는 곳 | 주문 글의 알맹이 |
 | --- | --- | --- |
 | `p-sea-on`, `p-sea-off` (2400×1371), `p-sea-tall-on`, `p-sea-tall-off` (1000×1333) | 첫 화면 | Dark open sea at night seen from the shore, long exposure with soft silky waves, heavy layered clouds, one tiny warm light of a distant house on the far shoreline |
-| `p-candle` (900×1200) | 상담 안내 1 | Single candle flame in darkness, extreme close-up, deep navy black background with very soft bokeh |
-| `p-cards` | 상담 안내 2 | A neat stack of cards lying face down on dark charcoal linen cloth, plain deep indigo card backs with a thin gold border, no symbols, no faces |
-| `p-hourglass` | 상담 안내 3 | Sand falling through the narrow neck of a glass hourglass, extreme close-up, backlit by a soft warm light |
-| `p-lake` | 상담 안내 4 | Thick fog drifting over a still lake at night, a faint soft glow deep in the mist, dark silhouettes of a few reeds |
-| `p-wave` | 상담 안내 5 | A thin wave of sea foam gliding over smooth dark wet sand at blue hour, seen from directly above |
+| `p-lighthouse` (1200×1200) | 상담 안내 1 | A distant lighthouse on a dark headland at night, its single soft beam of light sweeping through thick sea fog, calm dark water below, wide empty night sky |
+| `p-stars` | 상담 안내 2 | Clear night sky full of faint stars above the dark silhouette of a low mountain ridge, a thin band of pale blue light along the horizon |
+| `p-moon` | 상담 안내 3 | A thin crescent moon glowing behind slow drifting thin clouds in a deep night sky, soft halo of light around the moon |
+| `p-forest` | 상담 안내 4 | Dense fog in a dark pine forest at night, a faint soft pale glow deep between the tall tree trunks |
+| `p-ripple` | 상담 안내 5 | Concentric ripples from a single drop spreading and fading on perfectly still dark water at night, low angle close-up, faint reflection of pale moonlight on the rings |
 | `p-road` (2200×1157) | 이용 순서의 바탕 | Empty coastal road at night in thick fog, a single streetlamp casting a soft pale glow, wet asphalt |
 | `p-city` (2200×1131) | 듣는 사람의 바탕 | Distant city lights seen from a dark hillside at night through soft haze, enormous dark navy sky above |
 | `p-window` (900×1125) | 듣는 사람 칸 | A single warmly lit window in a dark apartment building at night, every other window dark |
@@ -256,10 +256,12 @@
 | `p-dawn` (1600×914) | 문의 칸 | Calm sea at first light of dawn, perfectly still water, the horizon glowing pale peach |
 | `p-sea2` (2200×1207) | 소개 화면의 맨 위 | 파도 치는 밤바다, 왼쪽 곶 위의 작은 집과 수평선의 빛(주문 글은 Firefly 생성 내역에 있다) |
 | `p-ink` (1000×880) | 소개 화면의 글 옆 | 검은 물에 퍼지는 남색 먹물과 금빛(주문 글은 Firefly 생성 내역에 있다) |
-| `p-wave-wide` (2000×1080) | 약속 화면의 맨 위 | `p-wave`와 같은 사진을 가로로 자른 것 |
+| `p-wave-wide` (2000×1080) | 약속 화면의 맨 위 | A thin wave of sea foam gliding over smooth dark wet sand at blue hour, seen from directly above (세로 사진을 가로로 자른 것) |
 | `p-window-wide` (2200×1257) | 듣는 사람 화면의 맨 위 | `p-window`와 같은 사진의 넓은 판 |
 
 **손본 것.** 첫 화면의 바다 사진은 오른쪽 끝의 작은 불빛(사람처럼 보이던 점)을 지웠다. 불 꺼진 판(`-off`)은 같은 사진에서 집의 창 불빛만 지운 것이다. 두 장은 같은 자리·같은 크기라 겹쳐 바뀌어도 어긋나지 않는다. 다시 만들면 두 장을 함께 만들어야 한다. 나머지는 자르고 줄이기만 했다.
+
+**상담 안내의 사진 다섯 장(2027년 1월 2일에 바꿨다).** 가로세로비율을 정사각형(1:1, 2048×2048)으로 만들어 1200×1200으로 줄였다. 칸이 좁은 띠일 때도, 넓게 펼쳐졌을 때도 보이도록 주제가 가운데에 있는 것을 골랐다. 그 전의 다섯 장(촛불, 카드, 모래시계, 안개 낀 호수, 파도)은 지웠다.
 
 **나눈 화면의 맨 위 사진.** 이용 안내는 `p-road`, 예약은 `p-rain`을 대문과 함께 쓴다. 듣는 사람 화면의 글 옆에는 `p-curtain`을 쓴다. 같은 날 만든 그림은 이제 모두 쓰고 있다.
 
