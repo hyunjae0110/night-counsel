@@ -67,7 +67,35 @@ function mountMotion(calm) {
   calm.addEventListener('change', settle);
 }
 
+// 대문의 상담 안내(.f-fan): 다섯 칸 가운데 한 칸만 펼쳐진다.
+// 누르면(모든 기기) 그 칸이 펼쳐지고, 칸이 옆으로 나란한 넓은 화면에서는 마우스를 올려도 펼쳐진다.
+function mountFan() {
+  const fan = document.querySelector('.f-fan');
+  if (!fan) return;
+  const leaves = [...fan.children];
+  const wide = matchMedia('(min-width: 1024px)');
+  const open = (leaf) => {
+    for (const li of leaves) {
+      const on = li === leaf;
+      li.classList.toggle('on', on);
+      li.querySelector('button').setAttribute('aria-expanded', String(on));
+    }
+  };
+  let wait = 0;
+  for (const li of leaves) {
+    li.addEventListener('click', () => open(li));
+    li.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || !wide.matches) return;
+      clearTimeout(wait);
+      wait = setTimeout(() => open(li), 110);
+    });
+    li.addEventListener('pointerleave', () => clearTimeout(wait));
+  }
+  fan.classList.add('live');
+}
+
 export function mountSite() {
+  mountFan();
   const S = COPY.site;
   const R = COPY.home.reserve;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
